@@ -10,17 +10,17 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT != '' }}
+      HAS_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_RRT_NEW_BACKEND != '' }}
     steps:
       - uses: actions/checkout@v4
       - name: Skip when the deploy key is not set yet
         if: env.HAS_KEY != 'true'
-        run: echo "FIREBASE_SERVICE_ACCOUNT secret missing, skipping deploy."
+        run: echo "FIREBASE_SERVICE_ACCOUNT_RRT_NEW_BACKEND secret missing, skipping deploy."
       - uses: FirebaseExtended/action-hosting-deploy@v0
         if: env.HAS_KEY == 'true'
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_RRT_NEW_BACKEND }}
           projectId: rrt-new-backend
           target: book
           channelId: live
