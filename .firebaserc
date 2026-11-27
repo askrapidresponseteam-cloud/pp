@@ -1,9 +1,9 @@
 {
   "projects": {
-    "default": "rrt-new-backend"
+    "default": "pprak-843ea"
   },
   "targets": {
-    "rrt-new-backend": {
+    "pprak-843ea": {
       "hosting": {
         "book": ["poojaprakash"]
       }
