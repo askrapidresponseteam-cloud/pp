@@ -224,9 +224,11 @@ h1[tabindex="-1"]:focus{outline:none}
 
 <script>
 (()=>{const names=["assets/author-original.svg", "assets/eye.jpg", "assets/eye.mp4", "assets/glass.jpg", "assets/glass.mp4", "assets/hands.jpg", "assets/hands.mp4", "assets/pages.jpg", "assets/pages.mp4", "assets/portrait.jpg", "assets/portrait.mp4", "assets/red.jpg", "assets/red.mp4", "assets/silhouette.jpg", "assets/silhouette.mp4"],map={};window.BOOK_MEDIA=map;
-const rank=n=>n==='assets/eye.jpg'?0:n==='assets/eye.mp4'?1:/\.(jpg|png)$/.test(n)?2:3;
+const abs=n=>new URL(n,document.baseURI).href;
 function apply(name,url){const q=a=>document.querySelectorAll('['+a+'="'+name+'"]');q('data-bundle-src').forEach(el=>{el.src=url;delete el.dataset.bundleSrc});q('data-bundle-poster').forEach(el=>{el.poster=url;delete el.dataset.bundlePoster});q('data-src').forEach(el=>{el.dataset.src=url});document.querySelectorAll('[style]').forEach(el=>{const css=el.getAttribute('style');if(css.includes(name))el.setAttribute('style',css.replaceAll(name,url))});dispatchEvent(new CustomEvent('bookmedia',{detail:{name,url}}))}
-setTimeout(()=>{names.slice().sort((a,b)=>rank(a)-rank(b)).forEach(name=>{const url='/'+name;map[name]=url;apply(name,url)})},0);
+/* Each file is downloaded in full and played from memory, exactly like the single-file version */
+async function get(name){let url;try{const r=await fetch(abs(name));if(!r.ok)throw 0;url=URL.createObjectURL(await r.blob())}catch(e){url=abs(name)}map[name]=url;apply(name,url)}
+(async()=>{await get('assets/eye.jpg');const first=names.filter(n=>n==='assets/eye.mp4'||/\.(jpg|png|svg)$/.test(n)&&n!=='assets/eye.jpg');await Promise.all(first.map(get));for(const n of names.filter(n=>/\.mp4$/.test(n)&&n!=='assets/eye.mp4'))await get(n)})();
 })();
 </script>
 <script>
