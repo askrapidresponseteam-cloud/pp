@@ -3,6 +3,7 @@
   "stores": [
     { "name": "Amazon",   "url": "https://www.amazon.in/dp/8118279502", "url_in": "https://www.amazon.in/dp/8118279502" },
     { "name": "Flipkart", "url": "https://www.flipkart.com/life-you-recognise/p/itm40c114d915bb6?pid=9788118279501", "india_only": true },
+    { "name": "Google Play", "url": "https://play.google.com/store/books/details?id=5_E7EgAAQBAJ" },
     { "name": "Kindle",   "url": "", "url_in": "" }
   ]
 }

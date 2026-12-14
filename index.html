@@ -138,7 +138,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;-webkit-touch-callout:no
 .tm-title{margin:.8cqw 0 2.2cqw;padding-bottom:1.6cqw;border-bottom:.35cqw solid rgba(167,124,227,.55);font:7.6cqw/1 'Marcellus', Georgia, serif;letter-spacing:.03em;color:#f5f2f7;text-shadow:0 0 .8cqw rgba(245,242,247,.35)}
 .tm-list{display:grid;gap:.5cqw}
 .tm-item{display:flex;justify-content:space-between;align-items:center;gap:3cqw;width:100%;padding:.5cqw 2cqw .5cqw 4.6cqw;border:0;border-radius:0;background:none;color:inherit;font:5.4cqw/1.15 'Marcellus', Georgia, serif;letter-spacing:.05em;text-transform:uppercase;text-align:left;text-shadow:inherit;cursor:pointer;position:relative}
-.tm-item small{font-size:.8em;color:#8c8295;letter-spacing:.08em}
+.tm-item small{white-space:nowrap;font-size:.8em;color:#8c8295;letter-spacing:.08em}
 .tm-item.sel{background:#d7b768;color:#140e19;text-shadow:none}
 .tm-item.sel small{color:#3a2d18}
 .tm-item.sel:before{content:"";position:absolute;left:1.4cqw;top:50%;border:1.2cqw solid transparent;border-left:1.7cqw solid #140e19;border-right:0;transform:translateY(-50%);animation:tmBlink 1s steps(1) infinite}
@@ -383,6 +383,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;-webkit-touch-callout:no
     <div class="buy-row">
       <a class="cta" href="https://www.amazon.in/dp/8118279502" target="_blank" rel="noopener noreferrer">Amazon</a>
       <a class="cta" href="https://www.flipkart.com/life-you-recognise/p/itm40c114d915bb6?pid=9788118279501" target="_blank" rel="noopener noreferrer">Flipkart</a>
+      <a class="cta" href="https://play.google.com/store/books/details?id=5_E7EgAAQBAJ" target="_blank" rel="noopener noreferrer">Google Play</a>
     </div>
   </div>
   </div>
@@ -888,6 +889,7 @@ img{display:block;max-width:100%;-webkit-user-drag:none;-webkit-touch-callout:no
     var STORES = [
       {name:'Amazon', url:'https://www.amazon.in/dp/8118279502', url_in:'https://www.amazon.in/dp/8118279502'},
       {name:'Flipkart', url:'https://www.flipkart.com/life-you-recognise/p/itm40c114d915bb6?pid=9788118279501', india_only:true},
+      {name:'Google Play', url:'https://play.google.com/store/books/details?id=5_E7EgAAQBAJ'},
       {name:'Kindle', url:'', url_in:''}
     ];
     var IN_INDIA = (function(){
